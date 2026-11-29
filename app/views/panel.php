@@ -84,6 +84,12 @@
             <p class="texto-suave">Consulta las cuentas registradas, corrige sus datos y administra su acceso.</p>
             <a class="boton boton-secundario" href="<?= e(url('admin_usuarios.php')) ?>">Administrar usuarios</a>
         </article>
+        <!-- ===== ISS-31 · Supervisión de sesiones (P1) ===== -->
+        <article class="tarjeta">
+            <h3 class="tarjeta-titulo">Sesiones</h3>
+            <p class="texto-suave">Supervisa la agenda completa: quién pidió cada asesoría, con quién y en qué estado está.</p>
+            <a class="boton boton-secundario" href="<?= e(url('admin_sesiones.php')) ?>">Ver sesiones</a>
+        </article>
         <article class="tarjeta">
             <h3 class="tarjeta-titulo">Estadísticas</h3>
             <p class="texto-suave">Revisa cuántas asesorías se piden, se completan y se cancelan, y qué materias tienen más demanda.</p>
