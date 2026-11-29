@@ -443,4 +443,31 @@ class Sesion
         }
         return $materias;
     }
+
+
+    // ===== ISS-31 · Supervisión de sesiones (P1) =====
+
+    /**
+     * Devuelve todas las sesiones, de cualquier estado, para que el administrador supervise la agenda.
+     *
+     * Une usuarios dos veces, con un alias para el alumno y otro para el asesor, porque los dos
+     * son filas de la misma tabla. Incluye las canceladas para conservar el historial.
+     *
+     * @return array<int, array<string, mixed>> Sesiones de la más reciente a la más antigua.
+     */
+    public static function todas(): array
+    {
+        $stmt = db()->query(
+            "SELECT s.id, s.fecha, s.hora_inicio, s.hora_fin, s.estado,
+                    CONCAT(al.nombre, ' ', al.apellidos) AS alumno,
+                    CONCAT(ase.nombre, ' ', ase.apellidos) AS asesor,
+                    m.nombre AS materia
+               FROM sesiones s
+               INNER JOIN usuarios al ON al.id = s.alumno_id
+               INNER JOIN usuarios ase ON ase.id = s.asesor_id
+               INNER JOIN materias m ON m.id = s.materia_id
+              ORDER BY s.fecha DESC, s.hora_inicio DESC"
+        );
+        return $stmt->fetchAll();
+    }
 }
