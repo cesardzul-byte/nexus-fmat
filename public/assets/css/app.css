@@ -93,7 +93,6 @@
     --ancho-formulario: 32rem;
     --ancho-tarjeta-min: 16rem;
     --ancho-menu-movil: 13rem;
-    --ancho-muestra-color: 7rem;
     --ancho-tabla-semanal: 40rem;
     --ancho-barra-min: 4rem;
     --alto-barra: 0.75rem;
@@ -555,47 +554,6 @@ a {
 .alerta-info {
     color: var(--color-info);
     background-color: var(--color-info-fondo);
-}
-
-/* ===== 11. Guía de componentes (ui.php) — se borra junto con ui.php antes de la entrega final ===== */
-
-.muestras-color {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(var(--ancho-muestra-color), 1fr));
-    gap: var(--espacio-sm);
-}
-
-.muestra-color {
-    padding: var(--espacio-md) var(--espacio-sm);
-    font-size: var(--tamano-chico);
-    font-weight: var(--peso-fuerte);
-    border: var(--grosor-borde) solid var(--color-borde);
-    border-radius: var(--radio);
-}
-
-.muestra-tinta {
-    color: var(--color-texto-claro);
-    background-color: var(--color-tinta);
-}
-
-.muestra-primario {
-    color: var(--color-superficie);
-    background-color: var(--color-primario);
-}
-
-.muestra-destacado {
-    color: var(--color-tinta);
-    background-color: var(--color-destacado);
-}
-
-.muestra-progreso {
-    color: var(--color-exito);
-    background-color: var(--color-exito-fondo);
-}
-
-.muestra-suave {
-    color: var(--color-tinta);
-    background-color: var(--color-primario-suave);
 }
 
 /* ===== 12. ISS-09 · Inicio y detalle de materia (P3) ===== */

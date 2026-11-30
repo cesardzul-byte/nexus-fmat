@@ -16,51 +16,55 @@ $editando = (int) $materia['id'] !== 0;
 
 <section class="seccion">
     <h2>Catálogo</h2>
-    <div class="tabla-envoltura">
-        <table class="tabla">
-            <thead>
-                <tr>
-                    <th scope="col">Clave</th>
-                    <th scope="col">Nombre</th>
-                    <th scope="col">Estado</th>
-                    <th scope="col">Acciones</th>
-                </tr>
-            </thead>
-            <tbody>
-                <?php foreach ($materias as $fila): ?>
-                    <?php $activa = (int) $fila['activa'] === 1; ?>
+    <?php if ($materias === []): ?>
+        <div class="alerta alerta-info" role="status">Todavía no hay materias. Crea la primera con el formulario de abajo.</div>
+    <?php else: ?>
+        <div class="tabla-envoltura">
+            <table class="tabla">
+                <thead>
                     <tr>
-                        <td><?= e($fila['clave']) ?></td>
-                        <td><?= e($fila['nombre']) ?></td>
-                        <td>
-                            <span class="etiqueta <?= $activa ? 'etiqueta-completada' : 'etiqueta-cancelada' ?>">
-                                <?= $activa ? 'Activa' : 'Inactiva' ?>
-                            </span>
-                        </td>
-                        <td>
-                            <div class="acciones">
-                                <a class="boton boton-secundario" href="<?= e(url('admin_materias.php?editar=' . $fila['id'] . '#formulario-materia')) ?>">Editar</a>
-                                <form method="post" action="<?= e(url('admin_materias.php')) ?>">
-                                    <?php csrfCampo(); ?>
-                                    <input type="hidden" name="id" value="<?= e($fila['id']) ?>">
-                                    <?php if ($activa): ?>
-                                        <input type="hidden" name="accion" value="desactivar">
-                                        <button class="boton boton-peligro" type="submit"
-                                            data-confirmar="¿Desactivar <?= e($fila['nombre']) ?>? Dejará de verse en el inicio, pero no se borra nada.">
-                                            Desactivar
-                                        </button>
-                                    <?php else: ?>
-                                        <input type="hidden" name="accion" value="activar">
-                                        <button class="boton" type="submit">Activar</button>
-                                    <?php endif; ?>
-                                </form>
-                            </div>
-                        </td>
+                        <th scope="col">Clave</th>
+                        <th scope="col">Nombre</th>
+                        <th scope="col">Estado</th>
+                        <th scope="col">Acciones</th>
                     </tr>
-                <?php endforeach; ?>
-            </tbody>
-        </table>
-    </div>
+                </thead>
+                <tbody>
+                    <?php foreach ($materias as $fila): ?>
+                        <?php $activa = (int) $fila['activa'] === 1; ?>
+                        <tr>
+                            <td><?= e($fila['clave']) ?></td>
+                            <td><?= e($fila['nombre']) ?></td>
+                            <td>
+                                <span class="etiqueta <?= $activa ? 'etiqueta-completada' : 'etiqueta-cancelada' ?>">
+                                    <?= $activa ? 'Activa' : 'Inactiva' ?>
+                                </span>
+                            </td>
+                            <td>
+                                <div class="acciones">
+                                    <a class="boton boton-secundario" href="<?= e(url('admin_materias.php?editar=' . $fila['id'] . '#formulario-materia')) ?>">Editar</a>
+                                    <form method="post" action="<?= e(url('admin_materias.php')) ?>">
+                                        <?php csrfCampo(); ?>
+                                        <input type="hidden" name="id" value="<?= e($fila['id']) ?>">
+                                        <?php if ($activa): ?>
+                                            <input type="hidden" name="accion" value="desactivar">
+                                            <button class="boton boton-peligro" type="submit"
+                                                data-confirmar="¿Desactivar <?= e($fila['nombre']) ?>? Dejará de verse en el inicio, pero no se borra nada.">
+                                                Desactivar
+                                            </button>
+                                        <?php else: ?>
+                                            <input type="hidden" name="accion" value="activar">
+                                            <button class="boton" type="submit">Activar</button>
+                                        <?php endif; ?>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    <?php endforeach; ?>
+                </tbody>
+            </table>
+        </div>
+    <?php endif; ?>
 </section>
 
 <section class="seccion" id="formulario-materia">
