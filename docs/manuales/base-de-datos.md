@@ -134,9 +134,12 @@ SELECT m.clave, m.nombre, COUNT(*) AS solicitudes
 FROM sesiones s
 JOIN materias m ON m.id = s.materia_id
 GROUP BY m.id, m.clave, m.nombre
-ORDER BY solicitudes DESC, m.clave;
--- MAT101 Cálculo Diferencial 4 · MAT102 1 · MAT103 1 · PRG202 1 · PRG203 1
+ORDER BY solicitudes DESC, m.nombre ASC;
+-- MAT101 Cálculo Diferencial 4 · MAT103 Álgebra Superior 1 · MAT102 Cálculo Integral 1
+-- · PRG202 Programación Estructurada 1 · PRG203 Programación Orientada a Objetos 1
 ```
+
+El empate se ordena por **nombre**, igual que `Sesion::demandaPorMateria()`, para que la lista salga en el mismo orden que la pantalla. Con el cotejamiento `utf8mb4_general_ci`, «Álgebra» se ordena como si fuera «Algebra» y queda antes que «Cálculo».
 
 `SUM(estado = 'completada')` funciona porque en MySQL/MariaDB una comparación vale 1 si es verdadera y 0 si no, así que la suma cuenta las filas que cumplen.
 
