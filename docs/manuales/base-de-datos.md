@@ -192,15 +192,21 @@ mysqldump -u root --databases nexus_fmat > respaldo_nexus_fmat.sql
 
 ### Restaurar
 
-**phpMyAdmin:** si no existe, crear la base `nexus_fmat` (pestaña **Bases de datos**, cotejamiento `utf8mb4_general_ci`). Seleccionarla → pestaña **Importar** → elegir el archivo de respaldo → **Importar**. La exportación *Rápida* de phpMyAdmin no incluye `CREATE DATABASE`, por eso hay que seleccionar la base antes.
+**phpMyAdmin** (respaldo hecho con la exportación *Rápida*):
 
-**Shell de XAMPP:**
+La exportación *Rápida* no incluye `CREATE DATABASE`, `DROP TABLE IF EXISTS` ni `CREATE TABLE IF NOT EXISTS`. Por eso **la base debe estar vacía** antes de importar. Si `nexus_fmat` ya tiene tablas, la importación se detiene con un error como `#1050 - Table 'licenciaturas' already exists`.
+
+1. Si la base existe: seleccionar `nexus_fmat` → pestaña **Operaciones** → **Eliminar la base de datos (DROP)** → confirmar.
+2. Pestaña **Bases de datos** → crear `nexus_fmat` con cotejamiento `utf8mb4_general_ci`.
+3. Seleccionar la base nueva → pestaña **Importar** → elegir el archivo de respaldo → **Importar**.
+
+**Shell de XAMPP** (respaldo hecho con `mysqldump`):
 
 ```bash
 mysql -u root < respaldo_nexus_fmat.sql
 ```
 
-> ⚠️ Restaurar **reemplaza** las tablas: el respaldo hace `DROP TABLE IF EXISTS` en cada una antes de crearla. Todo lo que se haya hecho después del respaldo se pierde.
+> ⚠️ El respaldo de `mysqldump` **reemplaza** las tablas: hace `DROP TABLE IF EXISTS` en cada una antes de crearla, así que no hace falta vaciar la base. En los dos casos, todo lo que se haya hecho después del respaldo se pierde.
 
 Después de restaurar se comprueba con las consultas de §4.1: deben salir las cuentas y sesiones que había al momento del respaldo.
 
