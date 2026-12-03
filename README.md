@@ -30,14 +30,35 @@ PHP 8 con PDO, MySQL/MariaDB, HTML5, CSS3 y JavaScript, sin frameworks ni librer
    cd C:/xampp/htdocs
    git clone https://github.com/cesardzul-byte/nexus-fmat.git
    ```
+   La carpeta debe llamarse `nexus-fmat`. Si descargas el ZIP, renombra `nexus-fmat-main` a `nexus-fmat` (o ajusta `BASE_URL` en el paso 4).
 2. **Iniciar** Apache y MySQL desde el panel de control de XAMPP.
 3. **Importar la base de datos** en phpMyAdmin (`http://localhost/phpmyadmin`), pestaña *Importar*, en este orden:
-   1. `database/schema.sql` (crea la base `nexus_fmat` y sus tablas)
+   1. `database/schema.sql` (crea la base `nexus_fmat` y sus tablas; si ya existía, **la borra**)
    2. `database/seed.sql` (datos demo)
+
+   Desde el Shell de XAMPP también funciona, pero sin `--default-character-set=utf8mb4` los acentos se guardan dañados:
+   ```bash
+   cd C:/xampp/htdocs/nexus-fmat
+   mysql -u root --default-character-set=utf8mb4 < database/schema.sql
+   mysql -u root --default-character-set=utf8mb4 < database/seed.sql
+   ```
 4. **Configurar**: copiar `app/config/config.example.php` a `app/config/config.php` y ajustar las credenciales si es necesario (en XAMPP, por defecto, usuario `root` sin contraseña).
-5. **Abrir** la aplicación en <http://localhost/nexus-fmat/public/>
+5. **Abrir** la aplicación en <http://localhost/nexus-fmat/public/>. Debe aparecer *Inicio* con 10 materias; entra con una de las [cuentas demo](#cuentas-demo).
 
 > `config.php` está en `.gitignore` y nunca se sube al repositorio.
+
+**Comprobar** las reglas de horario y de estados (desde el Shell de XAMPP, en la carpeta del proyecto):
+
+```bash
+php -d zend.assertions=1 tests/horario_check.php
+php -d zend.assertions=1 tests/estados_check.php
+```
+
+Cada uno debe imprimir una línea `OK: ...`.
+
+**Restaurar los datos demo**: volver a importar `schema.sql` y después `seed.sql` (borra todo lo creado desde la aplicación).
+
+Configuración, arquitectura, endpoints, respaldos, límites conocidos y solución de problemas: [manual técnico](docs/manuales/manual-tecnico.pdf). Uso de la aplicación: [manual de usuario](docs/manuales/manual-usuario.pdf).
 
 ## Estructura
 
